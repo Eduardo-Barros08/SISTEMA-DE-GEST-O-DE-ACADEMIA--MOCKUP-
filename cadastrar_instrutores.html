@@ -12,36 +12,54 @@
 
 <body>
 
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">DuduFit</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="cadastro_aluno.html">Cadastrar Aluno</a></li>
+        <li class="nav-item"><a class="nav-link" href="listar_aluno.html">Alunos</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="cadastrar_instrutores.html">Cadastrar Instrutor</a></li>
+        <li class="nav-item"><a class="nav-link" href="listar_instrutores.html">Instrutores</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
 <div class="container mt-5">
 
 <h2>Cadastro de Instrutores</h2>
 
-<form>
+<form id="formInstrutor">
 
 <div class="mb-3">
 <label>Nome</label>
-<input class="form-control">
+<input class="form-control" id="nome" required>
 </div>
 
 <div class="mb-3">
 <label>Especialidade</label>
-<input class="form-control">
+<input class="form-control" id="especialidade" required>
 </div>
 
 <div class="mb-3">
 <label>E-mail</label>
-<input class="form-control">
+<input class="form-control" id="email" required>
 </div>
 
 <div class="mb-3">
 <label>Telefone</label>
-<input class="form-control">
+<input class="form-control" id="telefone" required>
 </div>
 
 <div class="mb-3">
 <label>Turno</label>
 
-<select class="form-control">
+<select class="form-control" id="turno">
 
 <option>Manhã</option>
 <option>Tarde</option>
@@ -51,13 +69,35 @@
 
 </div>
 
-<button class="btn btn-success">
+<button class="btn btn-success" type="submit">
 Cadastrar
 </button>
 
 </form>
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  document.getElementById('formInstrutor').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const instrutor = {
+      nome: document.getElementById('nome').value,
+      especialidade: document.getElementById('especialidade').value,
+      email: document.getElementById('email').value,
+      telefone: document.getElementById('telefone').value,
+      turno: document.getElementById('turno').value
+    };
+
+    const instrutores = JSON.parse(localStorage.getItem('instrutores')) || [];
+    instrutores.push(instrutor);
+    localStorage.setItem('instrutores', JSON.stringify(instrutores));
+
+    window.location.href = 'listar_instrutores.html';
+  });
+</script>
 
 </body>
 </html>
